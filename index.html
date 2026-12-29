@@ -85,17 +85,7 @@ function imprimirMovimientos(){
  const w=window.open('','_blank');if(!w){aviso('Permita ventanas emergentes');return}
  const columnas=['Fecha y hora','Persona','Operación','Entrada','Salida','Capital','Interés','Observación'];
  const filas=movimientosFiltrados.map(m=>[m.fechaHora,m.persona,m.tipo,usd(m.entrada),usd(m.salida),usd(m.capital),usd(m.interes),m.observacion]);
- w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Historial de movimientos</title><style>body{font:11px Arial;margin:24px}h2{color:#43215f}table{width:100%;border-collapse:collapse}th,td{padding:6px;border-bottom:1px solid #ddd;text-align:left}th{background:#eee}@media print{@page{size:landscape;margin:12mm}}</style></head><body><h2>Historial de movimientos</h2><p>'+esc(el('movResumen').textContent)+'</p><table><thead><tr>'+columnas.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+filas.map(r=>'<tr>'+r.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table><script>
-(function(){
- if(!('ontouchstart' in window)&&!navigator.maxTouchPoints)return;
- const options={passive:false,capture:true};
- function blockGesture(e){if(e.cancelable)e.preventDefault()}
- function blockMultiTouch(e){if(e.touches&&e.touches.length>1&&e.cancelable)e.preventDefault()}
- ['gesturestart','gesturechange','gestureend'].forEach(function(type){window.addEventListener(type,blockGesture,options)});
- ['touchstart','touchmove'].forEach(function(type){window.addEventListener(type,blockMultiTouch,options)});
-})();
-</script>
-</body></html>');w.document.close();w.focus();w.print();
+ w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Historial de movimientos</title><style>body{font:11px Arial;margin:24px}h2{color:#43215f}table{width:100%;border-collapse:collapse}th,td{padding:6px;border-bottom:1px solid #ddd;text-align:left}th{background:#eee}@media print{@page{size:landscape;margin:12mm}}</style></head><body><h2>Historial de movimientos</h2><p>'+esc(el('movResumen').textContent)+'</p><table><thead><tr>'+columnas.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+filas.map(r=>'<tr>'+r.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></body></html>');w.document.close();w.focus();w.print();
 }
 function pintarUtilidades(rows){tabla('tablaUtilidades',['Socio','Ganadas','Retiradas','Reinvertidas','Disponibles'],rows.map(r=>[r.nombre,usd(r.ganadas),usd(r.retiradas),usd(r.reinvertidas),usd(r.disponibles)]));let sel=el('socioUtilidad');sel.replaceChildren();rows.filter(r=>r.nombre.toLowerCase()!=='capital cooperativa').forEach(r=>{let o=document.createElement('option');o.value=r.id;o.textContent=r.nombre;sel.appendChild(o)})}
 function guardarUtilidad(){const id=el('socioUtilidad').value,tipo=el('tipoUtilidad').value,m=el('montoUtilidad').value;if(!id||Number(m)<=0){aviso('Seleccione socio y monto');return}if(!confirm('¿Confirmar operación de '+usd(m)+'?'))return;servidor('movimientoUtilidad',[id,tipo,m],()=>{el('montoUtilidad').value='';cargar()})}
@@ -178,4 +168,14 @@ function rrDibujarCapital(){
 }
 window.addEventListener('resize',rrDibujarCapital);
 document.getElementById("rrLogin").addEventListener("cancel",e=>e.preventDefault());document.getElementById("rrLogin").showModal();
-</script></body></html>
+</script><script>
+(function(){
+ if(!('ontouchstart' in window)&&!navigator.maxTouchPoints)return;
+ const options={passive:false,capture:true};
+ function blockGesture(e){if(e.cancelable)e.preventDefault()}
+ function blockMultiTouch(e){if(e.touches&&e.touches.length>1&&e.cancelable)e.preventDefault()}
+ ['gesturestart','gesturechange','gestureend'].forEach(function(type){window.addEventListener(type,blockGesture,options)});
+ ['touchstart','touchmove'].forEach(function(type){window.addEventListener(type,blockMultiTouch,options)});
+})();
+</script>
+</body></html>
